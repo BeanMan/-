@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图片比例工具</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 头部 -->
+    <header class="header">
+      <h1 class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <path d="M21 15l-5-5L5 21"/>
+        </svg>
+        图片比例工具
+      </h1>
+      <p class="subtitle">智能填充模糊背景，保持原始比例</p>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main">
+      <!-- 左侧：上传和设置 -->
+      <aside class="sidebar">
+        <!-- 上传区域 -->
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="fileInput" multiple accept="image/jpeg,image/png,image/webp" hidden>
+          <div class="upload-content">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17,8 12,3 7,8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <p class="upload-text">点击或拖拽上传图片</p>
+            <p class="upload-hint">支持 JPG、PNG、WebP</p>
+          </div>
+        </div>
+
+        <!-- 文件列表 -->
+        <div class="file-list" id="fileList">
+          <div class="file-list-header">
+            <span>已选图片</span>
+            <button class="btn-clear" id="clearAll">清空</button>
+          </div>
+          <div class="file-list-content" id="fileListContent">
+            <!-- 文件项会动态插入 -->
+          </div>
+        </div>
+
+        <!-- 比例设置 -->
+        <div class="ratio-section">
+          <h3>选择输出比例</h3>
+          <div class="ratio-options">
+            <label class="ratio-option">
+              <input type="radio" name="ratio" value="16:9" checked>
+              <span class="ratio-card">
+                <div class="ratio-preview ratio-16-9"></div>
+                <span class="ratio-label">16:9</span>
+              </span>
+            </label>
+            <label class="ratio-option">
+              <input type="radio" name="ratio" value="4:3">
+              <span class="ratio-card">
+                <div class="ratio-preview ratio-4-3"></div>
+                <span class="ratio-label">4:3</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 下载按钮 -->
+        <button class="btn-download" id="downloadAll" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7,10 12,15 17,10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          下载全部
+        </button>
+      </aside>
+
+      <!-- 右侧：预览区 -->
+      <section class="preview-area">
+        <!-- 空状态 -->
+        <div class="preview-empty" id="previewEmpty">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="M21 15l-5-5L5 21"/>
+          </svg>
+          <p>上传图片开始处理</p>
+        </div>
+
+        <!-- 预览内容 -->
+        <div class="preview-content" id="previewContent" hidden>
+          <!-- 缩略图网格 -->
+          <div class="preview-grid" id="previewGrid">
+            <!-- 预览卡片会动态插入 -->
+          </div>
+
+          <!-- 大图预览 -->
+          <div class="preview-original" id="previewOriginal" hidden>
+            <div class="preview-original-header">
+              <span class="preview-title" id="previewTitle">原图预览</span>
+              <button class="btn-close" id="closePreview">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+            </div>
+            <div class="preview-original-image" id="previewImageContainer">
+              <img id="previewImage" src="" alt="预览">
+            </div>
+            <div class="preview-original-actions">
+              <button class="btn-action" id="downloadSingle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7,10 12,15 17,10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                下载此图片
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast 通知 -->
+    <div class="toast" id="toast" hidden>
+      <span class="toast-message" id="toastMessage"></span>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

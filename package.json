@@ -1,0 +1,41 @@
+{
+  "name": "image-aspect-tool",
+  "version": "1.0.0",
+  "description": "图片比例处理工具 - 智能填充模糊背景",
+  "main": "src/main/main.js",
+  "scripts": {
+    "dev": "electron .",
+    "build": "electron-builder --win portable",
+    "start": "electron ."
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "pkg": "^5.8.1"
+  },
+  "build": {
+    "appId": "com.imagetool.app",
+    "productName": "图片比例工具",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "图片比例工具.exe"
+    },
+    "files": [
+      "src/**/*"
+    ]
+  }
+}
